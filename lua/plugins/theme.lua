@@ -69,26 +69,16 @@ return {
     },
   },
 
-  -- Configure LazyVim to load theme based on TERMINAL_THEME_MODE (light/dark)
+  -- colorscheme 走字符串而非 LazyVim 默认的 function：默认那条是直接
+  -- require("tokyonight").load()，不认 &background——light 终端会被它反向改写成
+  -- dark；字符串经 :colorscheme tokyonight → colors/tokyonight.lua 按当前
+  -- &background 选 style（dark→上方 style 的 night，light→day）。&background 由
+  -- 0.12 核心 OSC 11 在 init 前探测（Rex/Ghostty 实测正确），不要显式赋值；
+  -- 运行期 :set background 切换经 g:colors_name 自动重载，同走这一条路
   {
     "LazyVim/LazyVim",
-    opts = function()
-      -- 读取环境变量，不区分大小写
-      local mode = os.getenv("TERMINAL_THEME_MODE")
-      if mode then
-        mode = mode:lower()
-      end
-
-      local theme_map = {
-        dark = "tokyonight",
-        light = "catppuccin-latte",
-      }
-
-      local chosen_theme = theme_map[mode] or "tokyonight"
-
-      return {
-        colorscheme = chosen_theme,
-      }
-    end,
+    opts = {
+      colorscheme = "tokyonight",
+    },
   },
 }
